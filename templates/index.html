@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Data Analytics Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">📊 Log Data Analytics System</h1>
+            <p class="subtitle">Large-Scale Web Server Access Log Analysis</p>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Statistics Cards Section -->
+        <section class="stats-section">
+            <h2>📈 Summary Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📨</div>
+                    <h3>Total Requests</h3>
+                    <p class="stat-value">{{ total_requests }}</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌐</div>
+                    <h3>Unique IP Addresses</h3>
+                    <p class="stat-value">{{ total_unique_ips }}</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <h3>Avg Requests/IP</h3>
+                    <p class="stat-value">{{ avg_requests }}</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <h3>Max Requests/IP</h3>
+                    <p class="stat-value">{{ max_requests }}</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+            <div class="chart-container">
+                <h2>🔝 Top 10 IP Addresses by Request Count</h2>
+                <canvas id="topIPsChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h2>🔍 HTTP Status Code Distribution</h2>
+                <canvas id="statusCodeChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Top IPs Table Section -->
+        <section class="table-section">
+            <h2>📋 Top 10 IP Addresses Details</h2>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>IP Address</th>
+                            <th>Request Count</th>
+                            <th>Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody id="topIPsTable">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Log Data Analytics System | College DA Mini Project</p>
+            <p>Dataset: Web Server Access Logs | Analysis Tool: Python + Flask + Chart.js</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript for visualization and data handling -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        // Pass Flask data to JavaScript
+        const chartData = {{ chart_data | safe }};
+    </script>
+</body>
+</html>
